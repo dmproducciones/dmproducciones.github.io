@@ -1,0 +1,1033 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09080b">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://dmproducciones.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DM PRODUCCIONES">
+<meta property="og:url" content="https://dmproducciones.github.io/">
+<meta property="og:title" content="DM PRODUCCIONES · Artistas, sonido y pantallas LED para tu evento">
+<meta property="og:description" content="DM PRODUCCIONES: artistas en vivo, tributos Yo me llamo, sonido profesional y pantallas LED para tu evento. Cotiza tu evento en un minuto.">
+<meta property="og:image" content="https://dmproducciones.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_CO">
+<meta name="twitter:card" content="summary_large_image">
+<style>body{margin:0}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>DM PRODUCCIONES</title>
+<meta name="description" content="DM PRODUCCIONES: artistas en vivo, tributos Yo me llamo, sonido profesional y pantallas LED para tu evento. Cotiza tu evento en un minuto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+/* Concepto: una tarima de noche. Negro de escenario, luz dorada de reflectores y un letrero LED de puntos
+   que recorre la página; los artistas se presentan como en un cartel de concierto. Mundo oscuro a propósito. */
+:root {
+  color-scheme: dark;
+  --bg: #09080b;
+  --bg-2: #131118;
+  --bg-3: #1c1922;
+  --ink: #f5efe1;
+  --muted: #b3a990;
+  --gold: #ffc828;
+  --gold-deep: #b8860b;
+  --red: #d3122f;
+  --line: rgba(255, 200, 40, 0.22);
+  --shade: rgba(9, 8, 11, 0.88);
+  --f-display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --f-body: "Barlow", "Segoe UI", Roboto, Arial, sans-serif;
+  --f-label: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --f-serif: "Cormorant Garamond", Garamond, "Times New Roman", serif;
+  --metal: linear-gradient(100deg, #a8741a 0%, #e9bf55 18%, #fff0bf 36%, #f2c94c 50%, #b8862b 72%, #f6d97f 90%, #c99a2e 100%);
+  --hair: linear-gradient(90deg, transparent, rgba(240, 200, 90, .55), transparent);
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: clamp(1.6rem, 2.2vw + 1rem, 2.4rem);
+  --step-3: clamp(2.4rem, 5vw + 1rem, 4.6rem);
+  --step-4: clamp(3rem, 8vw + 1rem, 7.2rem);
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: var(--step-0); line-height: 1.55; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--shade); }
+a { color: inherit; }
+img, video { max-width: 100%; display: block; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 400; line-height: 0.98; letter-spacing: 0.01em; text-transform: uppercase; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+.wrap { max-width: 1180px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.label { font-family: var(--f-label); font-weight: 700; font-size: 0.95rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+.lead { color: var(--muted); max-width: 60ch; }
+section { padding-block: clamp(56px, 8vw, 104px); }
+.sec-head { display: grid; gap: 14px; margin-bottom: clamp(28px, 4vw, 44px); }
+.sec-head h2 { font-size: var(--step-3); }
+
+/* botones */
+.btn { display: inline-flex; align-items: center; gap: 10px; font-family: var(--f-label); font-weight: 700; font-size: 1.1rem; letter-spacing: 0.08em; text-transform: uppercase;
+  text-decoration: none; padding: 14px 22px; border-radius: 3px; border: 2px solid var(--gold); cursor: pointer; transition: transform .15s ease, background .15s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn-gold { background: var(--gold); color: #120d00; }
+.btn-ghost { background: transparent; color: var(--gold); }
+.btn svg { width: 22px; height: 22px; flex: none; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+/* cabecera */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--shade); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 10px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0; }
+.brand img { height: 46px; width: auto; }
+.brand span { font-family: var(--f-display); font-size: 1.35rem; letter-spacing: 0.04em; white-space: nowrap; }
+.nav { display: flex; gap: 22px; font-family: var(--f-label); font-weight: 600; font-size: 1.05rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.nav a { text-decoration: none; color: var(--muted); }
+.nav a:hover { color: var(--gold); }
+.top .btn { padding: 9px 14px; font-size: 0.98rem; }
+@media (max-width: 900px) { .nav { display: none; } }
+@media (max-width: 420px) { .brand span { display: none; } }
+
+/* portada */
+.hero { padding-block: clamp(36px, 6vw, 80px) clamp(40px, 6vw, 72px); position: relative; overflow: hidden; }
+.hero::before { content: ""; position: absolute; z-index: 2; inset: -20% -10% auto auto; width: 70vw; height: 70vw; max-width: 900px; max-height: 900px;
+  background: radial-gradient(closest-side, rgba(255, 200, 40, 0.16), rgba(255, 200, 40, 0) 70%); pointer-events: none; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(28px, 5vw, 64px); align-items: center; position: relative; z-index: 3; }
+.hero h1 { font-size: var(--step-4); }
+.hero h1 em { font-style: normal; color: var(--gold); }
+.hero-copy { display: grid; gap: 22px; min-width: 0; }
+.hero-num { font-family: var(--f-label); font-weight: 600; letter-spacing: 0.08em; color: var(--muted); }
+.hero-num b { color: var(--ink); font-size: 1.25rem; letter-spacing: 0.06em; }
+.screen { justify-self: center; width: min(100%, 380px); aspect-ratio: 9 / 16; border-radius: 10px; overflow: hidden; background: #000;
+  border: 1px solid var(--line); box-shadow: 0 0 0 8px var(--bg-2), 0 0 0 9px var(--line), 0 30px 120px rgba(255, 200, 40, 0.18); }
+.screen video { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 760px) {
+  .hero .wrap { grid-template-columns: 1fr; }
+  .screen { order: -1; width: min(64%, 300px); }
+}
+
+/* fondo de lluvia de la portada. From Uiverse.io by SelfMadeSystem
+   (versión completa en shenanigans.shoghisimon.ca/collection/css-rain-bg/) */
+.hero > .container { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image: radial-gradient(
+    circle at 50% 50%,
+    #0000 0,
+    #0000 2px,
+    hsl(0 0 4%) 2px
+  );
+  background-size: 8px 8px;
+  --f: blur(1em) brightness(6);
+  animation: hii 10s linear infinite;
+}
+@keyframes hii {
+  0% { backdrop-filter: var(--f) hue-rotate(0deg); }
+  to { backdrop-filter: var(--f) hue-rotate(360deg); }
+}
+.container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  --c: #09f;
+  background-color: #000;
+  background-image: radial-gradient(4px 100px at 0px 235px, var(--c), #0000),
+    radial-gradient(4px 100px at 300px 235px, var(--c), #0000),
+    radial-gradient(1.5px 1.5px at 150px 117.5px, var(--c) 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 252px, var(--c), #0000),
+    radial-gradient(4px 100px at 300px 252px, var(--c), #0000),
+    radial-gradient(1.5px 1.5px at 150px 126px, var(--c) 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 150px, var(--c), #0000),
+    radial-gradient(4px 100px at 300px 150px, var(--c), #0000),
+    radial-gradient(1.5px 1.5px at 150px 75px, var(--c) 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 253px, var(--c), #0000),
+    radial-gradient(4px 100px at 300px 253px, var(--c), #0000),
+    radial-gradient(1.5px 1.5px at 150px 126.5px, var(--c) 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 204px, var(--c), #0000),
+    radial-gradient(4px 100px at 300px 204px, var(--c), #0000),
+    radial-gradient(1.5px 1.5px at 150px 102px, var(--c) 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 134px, var(--c), #0000),
+    radial-gradient(4px 100px at 300px 134px, var(--c), #0000),
+    radial-gradient(1.5px 1.5px at 150px 67px, var(--c) 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 179px, var(--c), #0000),
+    radial-gradient(4px 100px at 300px 179px, var(--c), #0000),
+    radial-gradient(1.5px 1.5px at 150px 89.5px, var(--c) 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 299px, var(--c), #0000),
+    radial-gradient(4px 100px at 300px 299px, var(--c), #0000),
+    radial-gradient(1.5px 1.5px at 150px 149.5px, var(--c) 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 215px, var(--c), #0000),
+    radial-gradient(4px 100px at 300px 215px, var(--c), #0000),
+    radial-gradient(1.5px 1.5px at 150px 107.5px, var(--c) 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 281px, var(--c), #0000),
+    radial-gradient(4px 100px at 300px 281px, var(--c), #0000),
+    radial-gradient(1.5px 1.5px at 150px 140.5px, var(--c) 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 158px, var(--c), #0000),
+    radial-gradient(4px 100px at 300px 158px, var(--c), #0000),
+    radial-gradient(1.5px 1.5px at 150px 79px, var(--c) 100%, #0000 150%),
+    radial-gradient(4px 100px at 0px 210px, var(--c), #0000),
+    radial-gradient(4px 100px at 300px 210px, var(--c), #0000),
+    radial-gradient(1.5px 1.5px at 150px 105px, var(--c) 100%, #0000 150%);
+  background-size:
+    300px 235px, 300px 235px, 300px 235px,
+    300px 252px, 300px 252px, 300px 252px,
+    300px 150px, 300px 150px, 300px 150px,
+    300px 253px, 300px 253px, 300px 253px,
+    300px 204px, 300px 204px, 300px 204px,
+    300px 134px, 300px 134px, 300px 134px,
+    300px 179px, 300px 179px, 300px 179px,
+    300px 299px, 300px 299px, 300px 299px,
+    300px 215px, 300px 215px, 300px 215px,
+    300px 281px, 300px 281px, 300px 281px,
+    300px 158px, 300px 158px, 300px 158px,
+    300px 210px, 300px 210px, 300px 210px;
+  animation: hi 150s linear infinite;
+}
+@keyframes hi {
+  0% {
+    background-position:
+      0px 220px, 3px 220px, 151.5px 337.5px,
+      25px 24px, 28px 24px, 176.5px 150px,
+      50px 16px, 53px 16px, 201.5px 91px,
+      75px 224px, 78px 224px, 226.5px 350.5px,
+      100px 19px, 103px 19px, 251.5px 121px,
+      125px 120px, 128px 120px, 276.5px 187px,
+      150px 31px, 153px 31px, 301.5px 120.5px,
+      175px 235px, 178px 235px, 326.5px 384.5px,
+      200px 121px, 203px 121px, 351.5px 228.5px,
+      225px 224px, 228px 224px, 376.5px 364.5px,
+      250px 26px, 253px 26px, 401.5px 105px,
+      275px 75px, 278px 75px, 426.5px 180px;
+  }
+  to {
+    background-position:
+      0px 6800px, 3px 6800px, 151.5px 6917.5px,
+      25px 13632px, 28px 13632px, 176.5px 13758px,
+      50px 5416px, 53px 5416px, 201.5px 5491px,
+      75px 17175px, 78px 17175px, 226.5px 17301.5px,
+      100px 5119px, 103px 5119px, 251.5px 5221px,
+      125px 8428px, 128px 8428px, 276.5px 8495px,
+      150px 9876px, 153px 9876px, 301.5px 9965.5px,
+      175px 13391px, 178px 13391px, 326.5px 13540.5px,
+      200px 14741px, 203px 14741px, 351.5px 14848.5px,
+      225px 18770px, 228px 18770px, 376.5px 18910.5px,
+      250px 5082px, 253px 5082px, 401.5px 5161px,
+      275px 6375px, 278px 6375px, 426.5px 6480px;
+  }
+}
+
+/* letrero LED */
+.led { border-block: 1px solid var(--line); background: #0c0a05; overflow: hidden; }
+.led-track { display: flex; width: max-content; animation: led 46s linear infinite; }
+.led-item { font-family: var(--f-display); font-size: clamp(30px, 5vw, 58px); line-height: 1.25; color: var(--gold); text-transform: uppercase; white-space: nowrap; padding: 0.2em 0.55em;
+  text-shadow: 0 0 14px rgba(255, 200, 40, 0.55);
+  -webkit-mask: radial-gradient(circle, #000 52%, transparent 58%) 0 0 / 6px 6px; mask: radial-gradient(circle, #000 52%, transparent 58%) 0 0 / 6px 6px; }
+.led-item.dim { color: #e9e2cf; }
+@keyframes led { to { transform: translateX(-50%); } }
+
+/* cartel de artistas */
+.cartel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 700px) { .cartel { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .cartel { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.tile { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px; background: var(--bg-2); border: 0; padding: 0; margin: 0; text-align: left; color: var(--ink); cursor: pointer; font: inherit; }
+.tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.tile:hover img { transform: scale(1.05); }
+.tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9, 8, 11, 0) 40%, rgba(9, 8, 11, 0.92) 100%); }
+.tile-txt { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 1; display: grid; gap: 4px; }
+.tile-txt h3 { font-size: clamp(1.45rem, 2.6vw, 2.1rem); }
+.tile-txt .label { font-size: 0.82rem; letter-spacing: 0.1em; }
+.tile.feat { grid-column: span 2; aspect-ratio: 8 / 5; }
+.tile.feat h3 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
+.tile.feat .tag { display: inline-flex; align-items: center; gap: 8px; font-family: var(--f-label); font-weight: 700; letter-spacing: 0.12em; font-size: 0.85rem; text-transform: uppercase; color: var(--ink); }
+.tile.feat .tag::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--red); box-shadow: 0 0 10px var(--red); }
+@media (min-width: 700px) { .tile.feat { grid-row: span 2; aspect-ratio: auto; } }
+.tile .more { font-family: var(--f-label); font-weight: 600; font-size: 0.9rem; color: var(--muted); letter-spacing: 0.06em; }
+
+/* ficha del artista */
+dialog.ficha { width: min(1020px, 100vw); max-width: 100vw; max-height: 100dvh; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
+dialog.ficha::backdrop { background: rgba(0, 0, 0, 0.78); }
+.ficha-in { max-height: 92dvh; overflow-y: auto; padding: 0 0 28px; }
+.ficha-head { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 18px 20px 14px; background: var(--shade); border-bottom: 1px solid var(--line); }
+.ficha-head h2 { font-size: var(--step-2); }
+.x { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg-2); color: var(--ink); font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.ficha-body { display: grid; gap: 22px; padding: 20px; }
+.ficha-body .lead { color: var(--ink); font-size: var(--step-1); }
+.strip { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+.ev-strip { margin-top: 18px; }
+.ev-strip img { aspect-ratio: 9 / 16 !important; height: clamp(260px, 38vw, 420px) !important; }
+.strip img { height: clamp(220px, 34vw, 330px); width: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 3px; scroll-snap-align: start; flex: none; }
+.vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 12px; }
+.vid { display: grid; gap: 6px; min-width: 0; }
+.vid video { width: 100%; aspect-ratio: 9 / 16; background: #000; border-radius: 4px; object-fit: cover; }
+.vid span { font-family: var(--f-label); font-weight: 600; font-size: 0.95rem; letter-spacing: 0.06em; color: var(--muted); text-transform: uppercase; }
+@media (max-width: 640px) {
+  dialog.ficha { width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0; border: 0; }
+  .ficha-in { max-height: 100dvh; padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
+  .ficha-head { padding-top: calc(14px + env(safe-area-inset-top, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .ficha-body { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+}
+
+/* tributos */
+.tributos { background: linear-gradient(180deg, var(--bg) 0%, #100d06 100%); border-top: 1px solid var(--line); }
+.trib-list { display: flex; flex-wrap: wrap; gap: 6px 0; font-family: var(--f-display); font-size: clamp(2rem, 5.4vw, 4.4rem); line-height: 1.1; text-transform: uppercase; margin-bottom: 28px; }
+.trib-list > * { overflow-wrap: anywhere; }
+.trib-list .t::after { content: "·"; color: var(--gold-deep); padding-inline: 0.3em; text-decoration: none; display: inline-block; }
+.trib-list .t { color: #6f6758; }
+.trib-list button.t { all: unset; cursor: pointer; color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; }
+.trib-list button.t:hover, .trib-list button.t:focus-visible { color: var(--gold); }
+.trib-list .mas { color: var(--gold); }
+.trib-note { display: grid; gap: 16px; }
+.trib-key { display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--muted); font-size: 1rem; }
+.trib-key b { color: var(--ink); font-weight: 600; }
+
+/* servicios */
+.servs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 860px) { .servs { grid-template-columns: 1fr; } }
+.serv { display: grid; grid-template-rows: auto 1fr; background: var(--bg-2); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; min-width: 0; }
+.serv img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.serv-txt { display: grid; gap: 12px; padding: 20px; align-content: start; }
+.serv h3 { font-size: clamp(1.7rem, 2.6vw, 2.3rem); }
+.serv p { color: var(--muted); }
+.serv .btn { justify-self: start; margin-top: 6px; }
+
+/* eventos y videos de la empresa */
+.reel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 860px) { .reel { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.dm-sus { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.dm-sus .vids { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 760px) { .dm-sus { grid-template-columns: 1fr; } }
+.dm-sus h2 { font-size: var(--step-3); }
+
+/* cómo contratar */
+.pasos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; counter-reset: paso; }
+@media (max-width: 760px) { .pasos { grid-template-columns: 1fr; } }
+.paso { border-top: 2px solid var(--gold); padding-top: 16px; display: grid; gap: 8px; }
+.paso::before { counter-increment: paso; content: counter(paso); font-family: var(--f-display); font-size: 3.4rem; line-height: 1; color: var(--gold); }
+.paso h3 { font-size: 1.9rem; }
+.paso p { color: var(--muted); }
+
+/* contacto */
+.contacto { background: var(--gold); color: #120d00; }
+.contacto .wrap { display: grid; gap: 22px; }
+.contacto .label { color: #4a3600; }
+.contacto h2 { font-size: var(--step-3); }
+.num { font-family: var(--f-display); font-size: clamp(3rem, 11vw, 8.5rem); line-height: 0.95; letter-spacing: 0.01em; user-select: all; -webkit-user-select: all; }
+.contacto .btn-gold { background: #120d00; color: var(--gold); border-color: #120d00; }
+.contacto .btn-ghost { color: #120d00; border-color: #120d00; }
+.contacto .lead-dark { color: #3a2a00; max-width: 60ch; font-size: var(--step-1); }
+.btn-big { font-size: 1.35rem; padding: 18px 34px; }
+.contacto .alt { font-family: var(--f-label); font-weight: 600; letter-spacing: 0.06em; color: #3a2a00; }
+.contacto .alt .btn { padding: 8px 14px; font-size: 1rem; }
+.linkbtn { all: unset; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; font-family: var(--f-label); font-weight: 700; letter-spacing: 0.06em; color: #120d00; }
+.linkbtn:focus-visible { outline: 3px solid #120d00; outline-offset: 3px; }
+.copied { font-family: var(--f-label); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; min-height: 1.4em; }
+footer { padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); color: var(--muted); font-size: 0.95rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; }
+footer img { height: 54px; width: auto; }
+
+/* botón flotante de WhatsApp */
+.wa-float { position: fixed; z-index: 25; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); height: 56px; padding: 0 24px; border-radius: 999px;
+  font-family: var(--f-label); font-weight: 700; font-size: 1.15rem; letter-spacing: 0.1em; text-transform: uppercase;
+  display: grid; place-items: center; background: var(--gold); color: #120d00; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55); text-decoration: none; }
+.wa-float svg { width: 30px; height: 30px; }
+
+/* ===== Pulido visual: luces de tarima, brillo dorado y movimiento ===== */
+html { scroll-behavior: smooth; scrollbar-color: var(--gold-deep) var(--bg); }
+::selection { background: var(--gold); color: #120d00; }
+/* grano de película muy suave sobre toda la página */
+body::after { content: ""; position: fixed; inset: 0; z-index: 40; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* cabecera */
+.top { transition: background .3s ease, box-shadow .3s ease; }
+.top.scrolled { box-shadow: 0 10px 40px rgba(0, 0, 0, .55); }
+.brand img { filter: drop-shadow(0 0 10px rgba(255, 200, 40, .35)); transition: transform .3s ease; }
+.brand:hover img { transform: rotate(-4deg) scale(1.06); }
+.brand span { background: linear-gradient(180deg, var(--ink) 30%, var(--gold) 140%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.nav a { position: relative; padding-block: 6px; transition: color .2s ease; }
+.nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--gold); box-shadow: 0 0 10px var(--gold);
+  transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+.nav a:hover::after, .nav a.on::after { transform: scaleX(1); }
+.nav a.on { color: var(--ink); }
+
+/* botones con brillo */
+.btn { position: relative; overflow: hidden; border-radius: 6px; transition: transform .18s ease, box-shadow .25s ease, background .2s ease, color .2s ease; }
+.btn-gold { background: linear-gradient(180deg, #ffd85a 0%, var(--gold) 45%, #f0b000 100%); box-shadow: 0 6px 24px rgba(255, 200, 40, .28), inset 0 1px 0 rgba(255, 255, 255, .45); }
+.btn-gold:hover { box-shadow: 0 10px 34px rgba(255, 200, 40, .5), inset 0 1px 0 rgba(255, 255, 255, .5); }
+.btn-gold::after { content: ""; position: absolute; inset: -2px auto -2px -60%; width: 45%; transform: skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .65), transparent); transition: left .55s ease; pointer-events: none; }
+.btn-gold:hover::after { left: 120%; }
+.btn-ghost { backdrop-filter: blur(4px); }
+.btn-ghost:hover { background: rgba(255, 200, 40, .12); box-shadow: 0 0 22px rgba(255, 200, 40, .25); }
+.btn:active { transform: translateY(0) scale(.98); }
+
+/* etiquetas con línea de luz */
+.label { display: inline-flex; align-items: center; gap: 10px; }
+.sec-head > .label::before, .hero-copy > .label::before { content: ""; width: 34px; height: 2px; background: var(--gold); box-shadow: 0 0 10px var(--gold); flex: none; }
+.sec-head h2 { background: linear-gradient(180deg, var(--ink) 55%, #c9b98f 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.contacto .sec-head h2, .contacto h2 { background: none; color: inherit; }
+
+/* portada: la lluvia queda detrás, con sombra para que el texto se lea */
+.hero { min-height: min(92vh, 900px); display: grid; align-items: center; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(9, 8, 11, .82) 0%, rgba(9, 8, 11, .45) 45%, rgba(9, 8, 11, .1) 75%),
+              linear-gradient(180deg, rgba(9, 8, 11, 0) 70%, var(--bg) 100%); }
+.hero h1 { text-shadow: 0 4px 40px rgba(0, 0, 0, .6); }
+.hero h1 em { background: linear-gradient(180deg, #ffe27a 0%, var(--gold) 50%, #e09a00 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 22px rgba(255, 200, 40, .35)); }
+.hero .lead { color: #d8cfb8; font-size: var(--step-1); }
+.hero-copy > * { animation: subir .8s cubic-bezier(.2, .7, .2, 1) both; }
+.hero-copy > :nth-child(2) { animation-delay: .08s; }
+.hero-copy > :nth-child(3) { animation-delay: .16s; }
+.hero-copy > :nth-child(4) { animation-delay: .24s; }
+.hero-copy > :nth-child(5) { animation-delay: .32s; }
+@keyframes subir { from { transform: translateY(18px); } to { transform: none; } }
+.screen { position: relative; border-radius: 18px; border: 0; overflow: visible; background: transparent; box-shadow: none; animation: flotar 6s ease-in-out infinite; }
+.screen::before { content: ""; position: absolute; inset: -3px; border-radius: 21px; z-index: 0;
+  background: conic-gradient(from var(--ang, 0deg), var(--gold), transparent 25%, var(--red) 50%, transparent 75%, var(--gold));
+  animation: girar 6s linear infinite; filter: blur(.5px); }
+.screen::after { content: ""; position: absolute; inset: -40px; z-index: -1; border-radius: 40px;
+  background: radial-gradient(closest-side, rgba(255, 200, 40, .28), transparent); }
+.screen video { position: relative; z-index: 1; border-radius: 16px; background: #000; }
+@property --ang { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes girar { to { --ang: 360deg; } }
+@keyframes flotar { 50% { transform: translateY(-10px); } }
+@media (max-width: 760px) { .hero { min-height: 0; } .hero::after { background: linear-gradient(180deg, rgba(9, 8, 11, .2) 0%, rgba(9, 8, 11, .7) 55%, var(--bg) 100%); } }
+
+/* letrero LED con bordes que se desvanecen */
+.led { position: relative; background: radial-gradient(120% 140% at 50% 50%, #17120a, #070604); box-shadow: inset 0 0 40px rgba(0, 0, 0, .8); }
+.led::before, .led::after { content: ""; position: absolute; top: 0; bottom: 0; width: 12%; z-index: 1; pointer-events: none; }
+.led::before { left: 0; background: linear-gradient(90deg, #070604, transparent); }
+.led::after { right: 0; background: linear-gradient(-90deg, #070604, transparent); }
+
+/* cartel de artistas */
+.cartel { gap: 12px; }
+.tile { border-radius: 10px; background: linear-gradient(110deg, var(--bg-2) 30%, var(--bg-3) 50%, var(--bg-2) 70%) 0 0 / 300% 100%; animation: cargar 1.6s linear 6;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .4); transition: transform .3s ease, box-shadow .3s ease; isolation: isolate; }
+@keyframes cargar { to { background-position: -300% 0; } }
+.tile::before { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(255, 200, 40, .15); transition: box-shadow .3s ease; }
+.tile:hover, .tile:focus-visible { transform: translateY(-4px); box-shadow: 0 18px 50px rgba(0, 0, 0, .6), 0 0 40px rgba(255, 200, 40, .15); }
+.tile:hover::before, .tile:focus-visible::before { box-shadow: inset 0 0 0 2px var(--gold); }
+.tile img { transition: transform .7s cubic-bezier(.2, .7, .2, 1), filter .4s ease; filter: none; }
+.tile:hover img { transform: scale(1.07); filter: saturate(1.06) contrast(1.03); }
+.tile::after { background: linear-gradient(180deg, rgba(9, 8, 11, 0) 35%, rgba(9, 8, 11, .55) 65%, rgba(9, 8, 11, .96) 100%); }
+.tile-txt { left: 16px; right: 16px; bottom: 16px; }
+.tile-txt h3 { text-shadow: 0 2px 16px rgba(0, 0, 0, .7); }
+.tile-txt::after { content: "Ver ficha →"; font-family: var(--f-label); font-weight: 700; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold);
+  max-height: 0; opacity: 0; overflow: hidden; transition: max-height .3s ease, opacity .3s ease; }
+.tile:hover .tile-txt::after, .tile:focus-visible .tile-txt::after { max-height: 1.6em; opacity: 1; }
+@media (hover: none) { .tile-txt::after { max-height: 1.6em; opacity: 1; } }
+.tile.feat .tag { background: rgba(9, 8, 11, .6); border: 1px solid rgba(211, 18, 47, .6); padding: 4px 10px; border-radius: 999px; justify-self: start; backdrop-filter: blur(6px); }
+.tile.feat .tag::before { animation: latir 1.4s ease-in-out infinite; }
+@keyframes latir { 50% { opacity: .35; transform: scale(.75); } }
+.tile.feat h3 { background: linear-gradient(180deg, #fff 40%, var(--gold) 140%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 2px 14px rgba(0, 0, 0, .7)); }
+
+/* ficha del artista */
+dialog.ficha { border-radius: 14px; box-shadow: 0 40px 120px rgba(0, 0, 0, .7), 0 0 0 1px var(--line); }
+dialog.ficha[open] { animation: abrirFicha .35s cubic-bezier(.2, .7, .2, 1); }
+dialog.ficha::backdrop { background: rgba(0, 0, 0, .8); backdrop-filter: blur(6px); }
+@keyframes abrirFicha { from { transform: translateY(24px) scale(.98); } to { transform: none; } }
+.x { transition: background .2s ease, color .2s ease, transform .2s ease; }
+.x:hover { background: var(--gold); color: #120d00; transform: rotate(90deg); }
+
+/* tiras de fotos */
+.strip { gap: 10px; scrollbar-width: thin; scrollbar-color: var(--gold-deep) transparent; }
+.strip img { border-radius: 8px; transition: transform .3s ease, filter .3s ease; }
+.strip img:hover { transform: scale(1.02); filter: brightness(1.08); }
+
+/* tributos con reflector desde arriba */
+.tributos { position: relative; overflow: hidden; }
+.tributos::before { content: ""; position: absolute; left: 50%; top: -30%; width: 120%; height: 90%; transform: translateX(-50%); pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 200, 40, .1), transparent); }
+.tributos .wrap { position: relative; }
+.trib-list .t { transition: color .2s ease; }
+.trib-list span.t:hover { color: #9a8f78; }
+.trib-list button.t { transition: color .2s ease, text-shadow .2s ease; }
+.trib-list button.t:hover, .trib-list button.t:focus-visible { text-shadow: 0 0 24px rgba(255, 200, 40, .5); }
+.trib-list .mas { text-shadow: 0 0 20px rgba(255, 200, 40, .45); }
+
+/* servicios */
+.servs { gap: 20px; }
+.serv { position: relative; border-radius: 12px; background: linear-gradient(180deg, var(--bg-3), var(--bg-2)); border-color: rgba(255, 200, 40, .14);
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+.serv:hover { transform: translateY(-6px); border-color: rgba(255, 200, 40, .55); box-shadow: 0 24px 60px rgba(0, 0, 0, .55), 0 0 40px rgba(255, 200, 40, .12); }
+.serv > img { transition: transform .7s cubic-bezier(.2, .7, .2, 1), filter .4s ease; filter: saturate(.95); }
+.serv:hover > img { transform: scale(1.06); filter: saturate(1.15); }
+.serv::before { content: ""; position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 4 / 3; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, transparent 55%, rgba(19, 17, 24, .85) 100%); }
+.serv-txt { position: relative; z-index: 2; padding: 22px 24px 26px; }
+
+/* videos */
+.vid video { border-radius: 10px; box-shadow: 0 12px 34px rgba(0, 0, 0, .5); outline: 1px solid rgba(255, 200, 40, .14); transition: outline-color .25s ease, transform .3s ease, box-shadow .3s ease; }
+.vid:hover video { outline-color: var(--gold); transform: translateY(-3px); box-shadow: 0 18px 44px rgba(0, 0, 0, .6), 0 0 30px rgba(255, 200, 40, .15); }
+.vid span { display: flex; align-items: center; gap: 8px; }
+.vid span::before { content: ""; width: 0; height: 0; border-style: solid; border-width: 5px 0 5px 8px; border-color: transparent transparent transparent var(--gold); flex: none; }
+#eventos { position: relative; background: radial-gradient(80% 60% at 50% 0%, rgba(255, 200, 40, .06), transparent 70%); }
+
+/* la empresa */
+.dm-sus .sec-head h2 { font-size: var(--step-3); }
+
+/* cómo contratar */
+.pasos { gap: 20px; }
+.paso { position: relative; border-top: 0; padding: 26px 24px 28px; border-radius: 12px; background: linear-gradient(180deg, var(--bg-2), transparent); border: 1px solid rgba(255, 200, 40, .14); overflow: hidden;
+  transition: border-color .3s ease, transform .3s ease; }
+.paso:hover { border-color: rgba(255, 200, 40, .5); transform: translateY(-4px); }
+.paso::before { font-size: 5.4rem; color: transparent; -webkit-text-stroke: 2px var(--gold); text-shadow: 0 0 30px rgba(255, 200, 40, .25); }
+.paso::after { content: ""; position: absolute; left: 24px; right: 24px; top: 0; height: 2px; background: linear-gradient(90deg, var(--gold), transparent); box-shadow: 0 0 12px var(--gold); }
+.paso h3 { font-size: 2.1rem; }
+
+/* contacto: banda dorada con rayos de luz */
+.contacto { position: relative; overflow: hidden; background: radial-gradient(120% 120% at 85% 10%, #ffe27a 0%, var(--gold) 40%, #e9a800 100%); }
+.contacto::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .18;
+  background: repeating-conic-gradient(from 200deg at 100% 0%, #fff 0deg 4deg, transparent 4deg 14deg); }
+.contacto::after { content: ""; position: absolute; right: -6%; bottom: -30%; width: 46vw; max-width: 560px; aspect-ratio: 1; pointer-events: none; opacity: .1;
+  background: url("m/marca/logo.png") center / contain no-repeat; filter: grayscale(1) brightness(0); }
+.contacto .wrap { position: relative; z-index: 1; }
+.contacto .label::before { content: ""; width: 34px; height: 2px; background: #120d00; }
+.contacto h2 { text-shadow: 0 2px 0 rgba(255, 255, 255, .25); }
+.contacto .btn-gold { background: #120d00; box-shadow: 0 12px 34px rgba(18, 13, 0, .35); }
+.contacto .btn-gold:hover { box-shadow: 0 16px 44px rgba(18, 13, 0, .5); }
+.contacto .btn-gold::after { background: linear-gradient(90deg, transparent, rgba(255, 200, 40, .45), transparent); }
+.contacto .btn-ghost:hover { background: rgba(18, 13, 0, .1); box-shadow: none; }
+.contacto .alt { gap: 14px; }
+
+/* pie */
+footer { border-top: 1px solid var(--line); background: #060508; }
+footer img { filter: drop-shadow(0 0 12px rgba(255, 200, 40, .3)); }
+
+/* botón flotante con pulso */
+.wa-float { background: linear-gradient(180deg, #ffd85a, var(--gold) 50%, #f0b000); box-shadow: 0 10px 30px rgba(0, 0, 0, .55), 0 0 0 0 rgba(255, 200, 40, .6); animation: pulso 2.4s ease-out infinite;
+  transition: transform .2s ease; }
+.wa-float:hover { transform: translateY(-3px) scale(1.04); }
+@keyframes pulso { 0% { box-shadow: 0 10px 30px rgba(0, 0, 0, .55), 0 0 0 0 rgba(255, 200, 40, .55); } 70%, 100% { box-shadow: 0 10px 30px rgba(0, 0, 0, .55), 0 0 0 18px rgba(255, 200, 40, 0); } }
+
+/* ===== Edición premium: negro de tarima y oro metálico, detalles finos ===== */
+body { line-height: 1.65; letter-spacing: .005em; }
+section { padding-block: clamp(72px, 10vw, 136px); }
+h1, h2, h3 { letter-spacing: .015em; }
+.lead { color: #bdb39c; font-weight: 400; }
+
+/* títulos pequeños en letra cursiva elegante */
+.sec-head > .label, .hero-copy > .label, .contacto .label {
+  font-family: var(--f-serif); font-style: italic; font-weight: 600; font-size: clamp(1.25rem, 1vw + 1rem, 1.6rem);
+  letter-spacing: .01em; text-transform: none; gap: 14px;
+  background: var(--metal); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sec-head > .label::before, .hero-copy > .label::before, .contacto .label::before {
+  width: 48px; height: 1px; background: linear-gradient(90deg, transparent, #e9bf55); box-shadow: none; }
+.sec-head { gap: 18px; }
+.sec-head h2 { background: linear-gradient(180deg, #fbf6ea 50%, #cdbb8e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* líneas de oro entre secciones */
+main > section:not(.hero) { border-top: 1px solid transparent; border-image: var(--hair) 1; }
+
+/* cabecera más fina */
+.top { background: rgba(9, 8, 11, .55); border-bottom: 1px solid transparent; border-image: var(--hair) 1; }
+.top.scrolled { background: rgba(9, 8, 11, .92); }
+.top .wrap { padding-block: 12px; }
+.brand span { background: var(--metal); -webkit-background-clip: text; background-clip: text; letter-spacing: .08em; font-size: 1.25rem; }
+.nav { gap: 30px; font-size: .98rem; letter-spacing: .18em; }
+.nav a::after { height: 1px; box-shadow: none; background: var(--metal); }
+
+/* botones de oro metálico, sobrios */
+.btn { border-radius: 2px; letter-spacing: .16em; font-size: 1rem; padding: 15px 26px; }
+.btn-gold { background: var(--metal); background-size: 220% 100%; background-position: 0 0; color: #1a1203; border-color: transparent;
+  box-shadow: 0 8px 30px rgba(233, 191, 85, .22); transition: background-position .6s ease, transform .2s ease, box-shadow .3s ease; }
+.btn-gold:hover { background-position: 100% 0; box-shadow: 0 14px 40px rgba(233, 191, 85, .38); }
+.btn-gold::after { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .5), transparent); }
+.btn-ghost { border: 1px solid rgba(233, 191, 85, .7); color: #f2d27a; }
+.btn-ghost:hover { background: rgba(233, 191, 85, .08); border-color: #f2d27a; box-shadow: 0 0 30px rgba(233, 191, 85, .15); }
+.top .btn { padding: 10px 18px; font-size: .9rem; }
+
+/* portada: lluvia dorada, luz que sigue el mouse y oro metálico */
+.hero > .container { --c: #e9bf55; }
+.hero > .container::after { animation: none; backdrop-filter: blur(1em) brightness(5); -webkit-backdrop-filter: blur(1em) brightness(5); }
+.hero::before { inset: 0; width: auto; height: auto; max-width: none; max-height: none;
+  background: radial-gradient(520px circle at var(--mx, 72%) var(--my, 35%), rgba(255, 210, 110, .16), transparent 65%); transition: background .1s linear; }
+.hero h1 { letter-spacing: .01em; }
+.hero h1 em { background: var(--metal); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: brillo 7s ease-in-out infinite; filter: drop-shadow(0 0 26px rgba(233, 191, 85, .3)); }
+@keyframes brillo { 50% { background-position: 100% 0; } }
+.hero-num { letter-spacing: .14em; text-transform: uppercase; font-size: .9rem; }
+.hero-num b { background: var(--metal); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.screen::before { inset: -1px; border-radius: 19px; background: conic-gradient(from var(--ang, 0deg), #fff0bf, #b8862b 20%, transparent 35%, transparent 65%, #b8862b 80%, #fff0bf); animation-duration: 9s; filter: none; }
+.screen video { border-radius: 18px; }
+/* marcas de esquina, como un visor de cámara */
+.screen-wrap { position: relative; justify-self: center; width: min(100%, 380px); padding: 18px; }
+.screen-wrap > .screen { width: 100%; }
+.screen-wrap::before, .screen-wrap::after { content: ""; position: absolute; width: 34px; height: 34px; border: 1px solid rgba(233, 191, 85, .8); pointer-events: none; }
+.screen-wrap::before { left: 0; top: 0; border-right: 0; border-bottom: 0; }
+.screen-wrap::after { right: 0; bottom: 0; border-left: 0; border-top: 0; }
+@media (max-width: 760px) { .screen-wrap { order: -1; width: min(70%, 320px); } }
+.bajar { position: absolute; left: 50%; bottom: 22px; z-index: 3; width: 1px; height: 54px; background: linear-gradient(180deg, transparent, rgba(233, 191, 85, .9)); transform: translateX(-50%); overflow: hidden; }
+.bajar::after { content: ""; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: #fff0bf; animation: caer 2.2s ease-in-out infinite; }
+@keyframes caer { to { top: 100%; } }
+@media (max-width: 760px) { .bajar { display: none; } }
+
+/* letrero LED */
+.led { border-block: 0; }
+.led-item { color: #e9bf55; text-shadow: 0 0 16px rgba(233, 191, 85, .55); }
+
+/* cartel: marco interior fino al pasar el mouse */
+.cartel { gap: 14px; }
+.tile { border-radius: 4px; }
+.tile::before { inset: 10px; border-radius: 2px; box-shadow: none; border: 1px solid rgba(240, 210, 130, 0); transition: border-color .4s ease, inset .4s ease; }
+.tile:hover::before, .tile:focus-visible::before { box-shadow: none; border-color: rgba(240, 210, 130, .75); inset: 12px; }
+.tile:hover, .tile:focus-visible { box-shadow: 0 24px 60px rgba(0, 0, 0, .65); }
+.tile-txt .label { color: #e9bf55; letter-spacing: .16em; }
+.tile-txt::after { color: #f2d27a; letter-spacing: .2em; }
+.tile.feat h3 { background: var(--metal); -webkit-background-clip: text; background-clip: text; }
+
+/* tributos */
+.trib-list { gap: 10px 0; }
+.trib-list .t { color: #5c5547; }
+.trib-list button.t { text-decoration-color: rgba(233, 191, 85, .7); text-decoration-thickness: 2px; }
+.trib-list .mas { font-family: var(--f-serif); font-style: italic; font-weight: 600; text-transform: none; background: var(--metal); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+.trib-key { font-size: .95rem; letter-spacing: .02em; }
+
+/* servicios y pasos con tarjetas sobrias */
+.serv, .paso { border-radius: 4px; background: linear-gradient(180deg, #16131b, #0e0c11); border: 1px solid rgba(233, 191, 85, .12); }
+.serv:hover, .paso:hover { border-color: rgba(233, 191, 85, .45); }
+.serv h3 { letter-spacing: .02em; }
+.paso::before { -webkit-text-stroke: 1px #e9bf55; text-shadow: none; font-size: 6rem; opacity: .9; }
+.paso::after { height: 1px; background: var(--hair); box-shadow: none; left: 0; right: 0; }
+
+/* videos */
+.vid video { border-radius: 4px; outline-color: rgba(233, 191, 85, .12); }
+.vid span { letter-spacing: .14em; font-size: .85rem; }
+
+/* contacto: negro y oro, centrado, con marcas de esquina */
+.contacto { background: radial-gradient(70% 90% at 50% 0%, #20180a 0%, var(--bg) 70%); color: var(--ink); }
+.contacto::before { opacity: 1; background: repeating-conic-gradient(from 180deg at 50% -10%, rgba(233, 191, 85, .05) 0deg 3deg, transparent 3deg 12deg); }
+.contacto::after { opacity: .05; filter: none; right: 50%; bottom: auto; top: 50%; transform: translate(50%, -50%); width: 70vw; max-width: 760px; }
+.contacto .wrap { max-width: 920px; justify-items: center; text-align: center; padding-block: clamp(40px, 6vw, 72px); gap: 26px;
+  background:
+    linear-gradient(#e9bf55, #e9bf55) left top / 44px 1px no-repeat, linear-gradient(#e9bf55, #e9bf55) left top / 1px 44px no-repeat,
+    linear-gradient(#e9bf55, #e9bf55) right top / 44px 1px no-repeat, linear-gradient(#e9bf55, #e9bf55) right top / 1px 44px no-repeat,
+    linear-gradient(#e9bf55, #e9bf55) left bottom / 44px 1px no-repeat, linear-gradient(#e9bf55, #e9bf55) left bottom / 1px 44px no-repeat,
+    linear-gradient(#e9bf55, #e9bf55) right bottom / 44px 1px no-repeat, linear-gradient(#e9bf55, #e9bf55) right bottom / 1px 44px no-repeat; }
+.contacto .label::before { background: linear-gradient(90deg, transparent, #e9bf55); }
+.contacto .label::after { content: ""; width: 48px; height: 1px; background: linear-gradient(-90deg, transparent, #e9bf55); }
+.contacto h2 { text-shadow: none; background: linear-gradient(180deg, #fbf6ea 45%, #cdbb8e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.contacto .lead-dark { color: #bdb39c; }
+.contacto .row { justify-content: center; }
+.contacto .btn-gold { background: var(--metal); background-size: 220% 100%; color: #1a1203; border-color: transparent; box-shadow: 0 14px 44px rgba(233, 191, 85, .3); }
+.contacto .btn-gold:hover { box-shadow: 0 18px 54px rgba(233, 191, 85, .45); }
+.contacto .btn-gold::after { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .5), transparent); }
+.contacto .btn-ghost { color: #f2d27a; border-color: rgba(233, 191, 85, .7); }
+.contacto .btn-ghost:hover { background: rgba(233, 191, 85, .08); }
+.contacto .alt { color: #bdb39c; letter-spacing: .1em; text-transform: uppercase; font-size: .9rem; }
+.linkbtn { color: var(--ink); text-decoration-color: rgba(233, 191, 85, .7); }
+.linkbtn:focus-visible { outline-color: var(--gold); }
+.copied { color: #f2d27a; }
+
+/* pie */
+footer { background: #050407; border-top: 1px solid transparent; border-image: var(--hair) 1; letter-spacing: .04em; padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+
+/* botón flotante */
+.wa-float { background: var(--metal); background-size: 200% 100%; color: #1a1203; letter-spacing: .18em; font-size: 1rem; border-radius: 2px; height: 52px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero h1 em, .bajar::after { animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .led-track { animation: none; }
+  .tile img, .btn { transition: none; }
+  .container, .container::after { animation: none; }
+  .hero-copy > *, .screen, .screen::before, .tile, .tile.feat .tag::before, .wa-float, dialog.ficha[open] { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="DM PRODUCCIONES, inicio">
+      <img src="m/marca/logo.png" alt="Logo de DM PRODUCCIONES" width="69" height="46">
+      <span>DM PRODUCCIONES</span>
+    </a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#artistas">Artistas</a>
+      <a href="#tributos">Tributos</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#eventos">Eventos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn-gold cot" href="#contacto">Cotiza aquí</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="container" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="label">DM PRODUCCIONES · Evolución</span>
+        <h1>Artistas en vivo, sonido y <em>pantallas LED</em> para tu evento</h1>
+        <p class="lead">Vallenato, música popular, despecho, corridos y tributos «Yo me llamo». Llevamos el show completo a tu fiesta, tu discoteca, tu pueblo o tu empresa.</p>
+        <div class="row">
+          <a class="btn btn-gold cot" href="#contacto">Cotiza aquí</a>
+          <a class="btn btn-ghost" href="#artistas">Ver artistas</a>
+        </div>
+        <p class="hero-num">Cotización en <b>1 minuto</b>. Te respondemos por WhatsApp.</p>
+      </div>
+      <div class="screen-wrap">
+        <div class="screen">
+          <video src="m/marca/intro_fondo.mp4" poster="m/marca/intro_fondo.jpg" autoplay muted loop playsinline aria-label="Intro del alien de DM PRODUCCIONES"></video>
+        </div>
+      </div>
+    </div>
+    <span class="bajar" aria-hidden="true"></span>
+  </section>
+
+  <div class="led" aria-hidden="true">
+    <div class="led-track" id="led"></div>
+  </div>
+
+  <section id="artistas">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">El cartel</span>
+        <h2>Nuestros artistas</h2>
+        <p class="lead">Elige quién canta en tu evento. Toca un artista para ver sus videos y fotos, y pídelo directo por WhatsApp.</p>
+      </div>
+      <div class="cartel" id="cartel"></div>
+    </div>
+  </section>
+
+  <section class="tributos" id="tributos">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Tributos «Yo me llamo»</span>
+        <h2>Las voces que todos cantan</h2>
+        <p class="lead">Tributos a los artistas más queridos de la música popular y el vallenato. Los subrayados ya tienen su ficha: tócalos para ver el show.</p>
+      </div>
+      <div class="trib-list" id="trib"></div>
+      <div class="trib-note">
+        <div class="trib-key" id="tribkey"></div>
+        <div class="row">
+          <a class="btn btn-gold cot" data-svc="Artista o tributo" data-det="Tributo Yo me llamo a: " href="#contacto">Pedir un tributo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Servicios</span>
+        <h2>El show completo</h2>
+        <p class="lead">Además de los artistas, ponemos el sonido, las pantallas y la producción para que tu evento se vea y se escuche como un concierto.</p>
+      </div>
+      <div class="servs">
+        <article class="serv">
+          <img src="m/e/pantalla_LED_08.jpg" alt="Tarima con pantalla LED y público en un evento de DM PRODUCCIONES">
+          <div class="serv-txt">
+            <h3>Sonido profesional</h3>
+            <p>Sonido para eventos en tarima, discoteca o al aire libre, para que cada canción se escuche con fuerza y claridad.</p>
+            <a class="btn btn-ghost cot" data-svc="Sonido" href="#contacto">Cotizar sonido</a>
+          </div>
+        </article>
+        <article class="serv">
+          <img src="m/e/pantalla_LED_01.jpg" alt="Pantalla LED con el logo de DM PRODUCCIONES">
+          <div class="serv-txt">
+            <h3>Pantallas LED</h3>
+            <p>Pantallas LED para tu tarima: tu marca, tus videos y el show de los artistas en grande.</p>
+            <a class="btn btn-ghost cot" data-svc="Pantallas LED" href="#contacto">Cotizar pantallas</a>
+          </div>
+        </article>
+        <article class="serv">
+          <img src="m/e/pantalla_LED_02.jpg" alt="Tarima con chispas y pantalla LED en un evento de DM PRODUCCIONES">
+          <div class="serv-txt">
+            <h3>Producción y artistas</h3>
+            <p>Armamos el evento contigo: contratación de artistas, tarima, luces, chispas, sonido y pantallas en un solo lugar.</p>
+            <a class="btn btn-ghost cot" data-svc="Evento completo" href="#contacto">Organizar mi evento</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="eventos" style="border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Eventos DM</span>
+        <h2>Así se vive un evento DM</h2>
+        <p class="lead">Tarimas, pantallas LED, chispas y el público cantando. Dale play.</p>
+      </div>
+      <div class="reel vids" id="reel"></div>
+      <div class="strip ev-strip" id="evfotos" aria-label="Fotos de eventos DM"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap dm-sus">
+      <div class="sec-head" style="margin:0">
+        <span class="label">La empresa</span>
+        <h2>La empresa que acompaña a sus artistas</h2>
+        <p class="lead">En DM PRODUCCIONES estamos con nuestros artistas en cada show: los presentamos, los movemos y cuidamos cada detalle de su presentación.</p>
+      </div>
+      <div class="vids" id="empresa"></div>
+    </div>
+  </section>
+
+  <section style="border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Cómo contratar</span>
+        <h2>Tres pasos</h2>
+      </div>
+      <div class="pasos">
+        <div class="paso"><h3>Cotiza</h3><p>Llena el formulario en un minuto con la fecha, la ciudad y lo que necesitas. Te escribimos por WhatsApp.</p></div>
+        <div class="paso"><h3>Elige</h3><p>Escoge tus artistas y lo que necesitas: sonido, pantallas LED o el evento completo.</p></div>
+        <div class="paso"><h3>Disfruta</h3><p>Nosotros montamos el show. Tú y tus invitados solo tienen que cantar y bailar.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contacto" id="contacto">
+    <div class="wrap">
+      <span class="label">Contacto</span>
+      <h2>¿Tienes un evento? Cotiza aquí</h2>
+      <p class="lead-dark">Déjanos tu nombre, tu WhatsApp y lo que necesitas. Te escribimos con la cotización.</p>
+      <div class="row">
+        <a class="btn btn-gold btn-big cot" href="#contacto">Cotiza aquí</a>
+      </div>
+      <div class="row alt">
+        <span>¿Prefieres WhatsApp?</span>
+        <a class="btn btn-ghost wa" data-msg="Hola DM PRODUCCIONES, quiero cotizar para mi evento" href="#contacto">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
+          <span id="num">300 949 8111</span>
+        </a>
+        <button class="linkbtn" id="copy" type="button">Copiar número</button>
+      </div>
+      <p class="copied" id="copied" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="m/marca/logo.png" alt="DM PRODUCCIONES · Evolución" loading="lazy" width="81" height="54">
+    <span>© 2026 DM PRODUCCIONES · Artistas, sonido y pantallas LED para eventos</span>
+  </div>
+</footer>
+
+<a class="wa-float cot" href="#contacto" aria-label="Cotiza tu evento">Cotiza</a>
+
+<dialog class="ficha" id="ficha" aria-labelledby="ficha-nombre">
+  <div class="ficha-in">
+    <div class="ficha-head">
+      <div style="display:grid;gap:6px;min-width:0">
+        <span class="label" id="ficha-genero"></span>
+        <h2 id="ficha-nombre"></h2>
+      </div>
+      <button class="x" id="cerrar" type="button" aria-label="Cerrar">×</button>
+    </div>
+    <div class="ficha-body">
+      <p class="lead" id="ficha-texto"></p>
+      <div class="row"><a class="btn btn-gold cot" id="ficha-cot" href="#contacto">Lo quiero en mi evento</a></div>
+      <div class="strip" id="ficha-fotos"></div>
+      <div class="vids" id="ficha-videos"></div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var WA = "573009498111";
+  var FORM = "https://docs.google.com/forms/d/e/1FAIpQLScY0wtWJ8FhsY0H8K_q9_y7v1dn-I7H88skxVJ_PGBMPubmeQ/viewform";
+  function formLink(svc, det) {
+    var q = [];
+    if (svc) q.push("entry.1702879265=" + encodeURIComponent(svc));
+    if (det) q.push("entry.1742466355=" + encodeURIComponent(det));
+    return q.length ? FORM + "?usp=pp_url&" + q.join("&") : FORM;
+  }
+  function armarCot(root) {
+    (root || document).querySelectorAll("a.cot").forEach(function (a) {
+      a.href = formLink(a.dataset.svc || "", a.dataset.det || "");
+      a.target = "_blank"; a.rel = "noopener";
+    });
+  }
+  function waLink(msg) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg); }
+  function fotos(slug, n) { var a = []; for (var i = 1; i <= n; i++) a.push("m/a/" + slug + "/f" + i + ".jpg"); return a; }
+  function vids(slug, titles) { return titles.map(function (t, i) { return { src: "m/a/" + slug + "/v" + (i + 1) + ".mp4", poster: "m/a/" + slug + "/v" + (i + 1) + ".jpg", t: t }; }); }
+
+  /* Un artista por ficha: cada uno solo con sus fotos, sus videos y su música. */
+  var ARTISTAS = [
+    { id: "never", nombre: "Never Pazos", genero: "Tributo a Jhonny Rivera", feat: true, tag: "El tributo N.º 1 a Jhonny Rivera en Colombia",
+      texto: "El tributo N.º 1 a Jhonny Rivera en Colombia. Las canciones que todos cantan, en vivo en tu evento.",
+      fotos: fotos("never", 7), videos: vids("never", ["Show en vivo", "El tributo a Jhonny Rivera"]) },
+    { id: "yuli", nombre: "Yuli Guerrero", genero: "Cantante",
+      texto: "Su voz, su actitud y su show en vivo: Yuli Guerrero pone a cantar a todo el público. Llévala a tu evento.",
+      fotos: fotos("yuli", 5), videos: vids("yuli", ["En vivo en La Patrona"]) },
+    { id: "junior", nombre: "Junior Morales", genero: "Vallenato · Dinastía Morales",
+      texto: "De la Dinastía Morales: vallenato en vivo que pone a cantar al pueblo entero.",
+      fotos: fotos("junior", 4), videos: vids("junior", ["Vallenato en la plaza"]) },
+    { id: "juancho", nombre: "Juancho Ramírez", genero: "Tributo a Luis Alfonso",
+      texto: "El tributo a Luis Alfonso: la música popular que todos cantan, en vivo en tu evento.",
+      fotos: fotos("juancho", 4), videos: vids("juancho", ["¿Adivinas a quién le hace tributo?"]) },
+    { id: "daniela", nombre: "Daniela Gómez", genero: "Cantante",
+      texto: "Voz en vivo que conquista cualquier tarima. Lleva a Daniela Gómez a tu evento.",
+      fotos: fotos("daniela", 5), videos: vids("daniela", ["Detrás de la voz", "Ensayo", "¿Quién canta así?"]) },
+    { id: "pantera", nombre: "El Pantera", genero: "Corridos bélicos",
+      texto: "Corridos bélicos en vivo con su banda, con toda la actitud. Escucha «Fevier Daza» y llévalo a tu fiesta, tu bar o tu discoteca.",
+      link: { href: "https://www.youtube.com/@elpanteracorridos", t: "Ver «Fevier Daza» en YouTube" },
+      fotos: fotos("pantera", 2), videos: vids("pantera", ["«Fevier Daza» (avance)", "Camino al show", "Sesión acústica"]) },
+    { id: "eduardo", nombre: "Eduardo Mora", genero: "Vallenato",
+      texto: "Vallenato en vivo para que tu evento suene a fiesta.",
+      fotos: fotos("eduardo", 2), videos: vids("eduardo", ["DM presenta a Eduardo Mora"]) },
+    { id: "miguel", nombre: "Miguel Benavides", genero: "Tributo a Fernando Burbano",
+      texto: "El tributo a Fernando Burbano: los éxitos que todos cantan, en vivo en tu evento.",
+      fotos: fotos("miguel", 3), videos: [] },
+    { id: "jhonalex", nombre: "Tributo a Jhon Alex Castaño", genero: "Música popular y despecho",
+      texto: "El tributo a Jhon Alex Castaño: despecho y fiesta en vivo para tu evento.",
+      fotos: fotos("jhonalex", 4), videos: vids("jhonalex", ["¿Adivinas a quién le hace tributo?", "Le cantó a ella"]) },
+    { id: "cabo", nombre: "El Cabo", genero: "Show de imitación",
+      texto: "El imitador del Cabo de «El Cartel de los Sapos»: humor y show para tu fiesta.",
+      fotos: fotos("cabo", 3), videos: vids("cabo", ["Show de imitación"]) }
+  ];
+  var porId = {}; ARTISTAS.forEach(function (a) { porId[a.id] = a; });
+  /* portadas del cartel: foto escogida y retocada (luz, color y encuadre) de cada artista */
+  ARTISTAS.forEach(function (a) { a.portada = "m/a/" + a.id + "/portada.jpg"; });
+  porId.never.portadaAncha = "m/a/never/portada-ancha.jpg";
+
+  /* enlaces de WhatsApp con mensaje listo */
+  function armarWA(root) {
+    (root || document).querySelectorAll("a.wa").forEach(function (a) {
+      if (a.dataset.msg) { a.href = waLink(a.dataset.msg); }
+      a.target = "_blank"; a.rel = "noopener";
+    });
+  }
+
+  /* letrero LED */
+  var led = ["Vallenato", "Música popular", "Despecho", "Corridos", "Tributos Yo me llamo", "Show de imitación", "Sonido profesional", "Pantallas LED", "Cotiza tu evento"];
+  var track = document.getElementById("led");
+  for (var k = 0; k < 2; k++) {
+    led.forEach(function (t, i) { var s = document.createElement("span"); s.className = "led-item" + (i % 2 ? " dim" : ""); s.textContent = t + "  ✦"; track.appendChild(s); });
+  }
+
+  /* cartel */
+  var cartel = document.getElementById("cartel");
+  ARTISTAS.forEach(function (a) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "tile" + (a.feat ? " feat" : "");
+    b.setAttribute("aria-label", "Ver ficha de " + a.nombre);
+    var img = document.createElement("img"); img.src = a.portada || a.fotos[0]; img.alt = a.nombre; img.loading = a.feat ? "eager" : "lazy"; img.decoding = "async";
+    if (a.portadaAncha) {
+      /* en el celular la tarjeta grande es horizontal: usa la versión ancha para no cortarle la cabeza */
+      var pic = document.createElement("picture"), so = document.createElement("source");
+      so.media = "(max-width: 699px)"; so.srcset = a.portadaAncha; pic.appendChild(so); pic.appendChild(img); b.appendChild(pic);
+    } else { b.appendChild(img); }
+    var tx = document.createElement("div"); tx.className = "tile-txt";
+    if (a.feat) { var tg = document.createElement("span"); tg.className = "tag"; tg.textContent = "En vivo"; tx.appendChild(tg); }
+    var g = document.createElement("span"); g.className = "label"; g.textContent = a.genero; tx.appendChild(g);
+    var h = document.createElement("h3"); h.textContent = a.nombre; tx.appendChild(h);
+    if (a.feat) { var m = document.createElement("span"); m.className = "more"; m.textContent = a.tag; tx.appendChild(m); }
+    b.appendChild(tx);
+    b.addEventListener("click", function () { abrir(a.id); });
+    cartel.appendChild(b);
+  });
+
+  /* tributos */
+  var TRIB = [["Nelson Velásquez"], ["Jhon Alex Castaño", "jhonalex"], ["Luis Alberto Posada"], ["El Andariego"], ["Luis Alfonso «El Contentoso»", "juancho"],
+              ["Alex Manga"], ["Jean Carlos Centeno"], ["Fernando Burbano", "miguel"], ["Jhonny Rivera", "never"]];
+  var trib = document.getElementById("trib"), key = document.getElementById("tribkey");
+  TRIB.forEach(function (t, i) {
+    var el;
+    if (t[1]) { el = document.createElement("button"); el.type = "button"; el.className = "t"; el.addEventListener("click", function () { abrir(t[1]); }); }
+    else { el = document.createElement("span"); el.className = "t"; }
+    el.textContent = t[0]; trib.appendChild(el);
+    if (t[1]) { var d = document.createElement("span"); d.innerHTML = "<b></b> → "; d.querySelector("b").textContent = t[0].replace(/ «.*»/, ""); d.appendChild(document.createTextNode(porId[t[1]].nombre === "Tributo a Jhon Alex Castaño" ? "nuestro tributo" : porId[t[1]].nombre)); key.appendChild(d); }
+  });
+  var mas = document.createElement("span"); mas.className = "mas"; mas.textContent = "y muchos más"; trib.appendChild(mas);
+
+  /* videos de eventos y de la empresa */
+  function videoBox(v) {
+    var w = document.createElement("div"); w.className = "vid";
+    var vd = document.createElement("video"); vd.controls = true; vd.preload = "none"; vd.playsInline = true; vd.setAttribute("playsinline", ""); vd.poster = v.poster; vd.src = v.src;
+    w.appendChild(vd);
+    var s = document.createElement("span"); s.textContent = v.t; w.appendChild(s);
+    return w;
+  }
+  var reel = document.getElementById("reel");
+  [{ src: "m/e/vegastyle_drako_dlg.mp4", poster: "m/e/vegastyle_drako_dlg.jpg", t: "VegaStyle X Drako · en vivo" }, { src: "m/e/templo_asi_se_vivio.mp4", poster: "m/e/templo_asi_se_vivio.jpg", t: "Así se vivió TEMPLO" }, { src: "m/e/templo_entrada.mp4", poster: "m/e/templo_entrada.jpg", t: "La entrada en TEMPLO" },
+   { src: "m/a/yuli/v1.mp4", poster: "m/a/yuli/v1.jpg", t: "Yuli Guerrero en vivo" }, { src: "m/e/aftermovie.mp4", poster: "m/e/aftermovie.jpg", t: "Aftermovie" }, { src: "m/e/chispas_led.mp4", poster: "m/e/chispas_led.jpg", t: "Chispas y pantalla LED" },
+   { src: "m/e/publico.mp4", poster: "m/e/publico.jpg", t: "El público" }, { src: "m/e/discoteca.mp4", poster: "m/e/discoteca.jpg", t: "Noche de discoteca" }].forEach(function (v) { reel.appendChild(videoBox(v)); });
+  var evf = document.getElementById("evfotos");
+  ["pantalla_LED_03", "pantalla_LED_07", "noche_discoteca_11", "pantalla_LED_09", "noche_discoteca_12", "noche_discoteca_13"].forEach(function (n) {
+    var im = document.createElement("img"); im.src = "m/e/" + n + ".jpg"; im.alt = "Evento de DM PRODUCCIONES"; im.loading = "lazy"; evf.appendChild(im);
+  });
+  var emp = document.getElementById("empresa");
+  [{ src: "m/e/dm_con_sus_artistas.mp4", poster: "m/e/dm_con_sus_artistas.jpg", t: "DM con sus artistas" }, { src: "m/marca/alien_promo.mp4", poster: "m/marca/alien_promo.jpg", t: "DM PRODUCCIONES presenta" }].forEach(function (v) { emp.appendChild(videoBox(v)); });
+
+  /* ficha del artista */
+  var dlg = document.getElementById("ficha");
+  function pausar() { dlg.querySelectorAll("video").forEach(function (v) { try { v.pause(); } catch (e) {} }); }
+  function abrir(id) {
+    var a = porId[id]; if (!a) return;
+    document.getElementById("ficha-nombre").textContent = a.nombre;
+    document.getElementById("ficha-genero").textContent = a.genero;
+    document.getElementById("ficha-texto").textContent = a.texto;
+    var cot = document.getElementById("ficha-cot");
+    cot.dataset.svc = "Artista o tributo"; cot.dataset.det = "Artista: " + a.nombre + ". Fecha y ciudad: ";
+    var row = cot.parentNode; row.querySelectorAll(".extra").forEach(function (e) { e.remove(); });
+    if (a.link) { var l = document.createElement("a"); l.className = "btn btn-ghost extra"; l.href = a.link.href; l.target = "_blank"; l.rel = "noopener"; l.textContent = a.link.t; row.appendChild(l); }
+    var fs = document.getElementById("ficha-fotos"); fs.innerHTML = "";
+    a.fotos.forEach(function (f, i) { var im = document.createElement("img"); im.src = f; im.alt = a.nombre + ", foto " + (i + 1); im.loading = "lazy"; fs.appendChild(im); });
+    var vs = document.getElementById("ficha-videos"); vs.innerHTML = "";
+    a.videos.forEach(function (v) { vs.appendChild(videoBox(v)); });
+    if (!a.videos.length) { var p = document.createElement("p"); p.className = "lead"; p.textContent = "Pronto subiremos sus videos. Pide su show con el botón «Lo quiero en mi evento»."; vs.appendChild(p); }
+    armarWA(dlg); armarCot(dlg);
+    if (typeof dlg.showModal === "function") { dlg.showModal(); } else { dlg.setAttribute("open", ""); }
+    dlg.querySelector(".ficha-in").scrollTop = 0;
+  }
+  document.getElementById("cerrar").addEventListener("click", function () { pausar(); dlg.close(); });
+  dlg.addEventListener("close", pausar);
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) { pausar(); dlg.close(); } });
+
+  /* un solo video sonando a la vez */
+  document.addEventListener("play", function (e) {
+    document.querySelectorAll("video").forEach(function (v) { if (v !== e.target && !v.muted) { try { v.pause(); } catch (x) {} } });
+  }, true);
+
+  /* copiar número */
+  var copy = document.getElementById("copy"), msg = document.getElementById("copied");
+  copy.addEventListener("click", function () {
+    var done = function () { msg.textContent = "Número copiado: 300 949 8111"; };
+    var fallback = function () {
+      var r = document.createRange(); r.selectNodeContents(document.getElementById("num"));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      msg.textContent = "Número seleccionado: cópialo con tu teclado o mantén presionado";
+    };
+    try { navigator.clipboard.writeText("3009498111").then(done, fallback); } catch (e) { fallback(); }
+  });
+
+  /* cabecera: sombra al bajar y sección activa en el menú */
+  var top = document.querySelector(".top");
+  var links = Array.prototype.slice.call(document.querySelectorAll(".nav a"));
+  function alBajar() {
+    top.classList.toggle("scrolled", window.scrollY > 10);
+    var y = window.scrollY + 140, actual = null;
+    links.forEach(function (l) { var s = document.querySelector(l.getAttribute("href")); if (s && s.offsetTop <= y) actual = l; });
+    links.forEach(function (l) { l.classList.toggle("on", l === actual); });
+  }
+  window.addEventListener("scroll", alBajar, { passive: true }); alBajar();
+
+  /* luz de reflector que sigue el mouse en la portada */
+  var hero = document.querySelector(".hero");
+  hero.addEventListener("pointermove", function (e) {
+    var r = hero.getBoundingClientRect();
+    hero.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    hero.style.setProperty("--my", (e.clientY - r.top) + "px");
+  });
+
+  armarWA(document); armarCot(document);
+})();
+</script>
+
+</body>
+</html>
