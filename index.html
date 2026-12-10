@@ -326,6 +326,9 @@ dialog.ficha::backdrop { background: rgba(0, 0, 0, 0.78); }
 footer { padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); color: var(--muted); font-size: 0.95rem; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; }
 footer img { height: 54px; width: auto; }
+footer .redes { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+footer .redes a { color: var(--gold); text-decoration: none; font-family: var(--f-label); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: .95rem; padding: 6px 0; }
+footer .redes a:hover, footer .redes a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
 
 /* botón flotante de WhatsApp */
 .wa-float { position: fixed; z-index: 25; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); height: 56px; padding: 0 24px; border-radius: 999px;
@@ -813,6 +816,12 @@ footer { background: #050407; border-top: 1px solid transparent; border-image: v
   <div class="wrap">
     <img src="m/marca/logo.png" alt="DM PRODUCCIONES · Evolución" loading="lazy" width="81" height="54">
     <span>© 2026 DM PRODUCCIONES · Artistas, sonido y pantallas LED para eventos</span>
+    <nav class="redes" aria-label="Redes sociales de DM PRODUCCIONES">
+      <a href="https://www.instagram.com/dmproduccionesoficial/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/profile.php?id=61591152795137" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.tiktok.com/@dmproducciones2000" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.youtube.com/@dmproduccionesoficial" target="_blank" rel="noopener">YouTube</a>
+    </nav>
   </div>
 </footer>
 
